@@ -1,0 +1,26 @@
+{
+  "name": "bg-no-chords",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blind Groove — an ear-first jam-track trainer that plays a looping groove in a hidden key.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "serve": "npx serve@latest out"
+  },
+  "dependencies": {
+    "eslint-config-next": "^16.2.11",
+    "next": "^16.2.11",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tone": "15.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.7",
+    "@types/react": "19.0.7",
+    "@types/react-dom": "19.0.3",
+    "typescript": "5.7.3"
+  }
+}
