@@ -11,7 +11,7 @@ import {
   type Style,
 } from "@/lib/types";
 
-const STYLES: Style[] = ["funk", "jazz"];
+const STYLES: Style[] = ["funk", "jazz", "modal", "lofi", "blues", "bossa"];
 const LEVELS: Difficulty[] = [1, 2, 3];
 
 export default function BlindGroove() {
@@ -130,7 +130,7 @@ export default function BlindGroove() {
       <section className="panel">
         <div className="row">
           <p className="label">Style</p>
-          <div className="seg" role="group" aria-label="Style">
+          <div className="seg seg-styles" role="group" aria-label="Style">
             {STYLES.map((s) => (
               <button
                 key={s}

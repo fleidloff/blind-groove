@@ -59,7 +59,15 @@ const NAME_TO_PC: Record<string, number> = {
   "B#": 0,
 };
 
-export type Quality = "major" | "minor" | "dominant";
+export type Quality =
+  | "major"
+  | "minor"
+  | "dominant"
+  | "dorian"
+  | "phrygian"
+  | "lydian"
+  | "mixolydian"
+  | "blues";
 
 export interface KeyInfo {
   /** Pitch class of the tonic, 0..11. */
@@ -127,6 +135,11 @@ const QUALITY_LABEL: Record<Quality, string> = {
   major: "major",
   minor: "minor",
   dominant: "dominant",
+  dorian: "dorian",
+  phrygian: "phrygian",
+  lydian: "lydian",
+  mixolydian: "mixolydian",
+  blues: "blues",
 };
 
 export function makeKeyInfo(pc: number, quality: Quality): KeyInfo {
@@ -148,12 +161,22 @@ const SCALE_INTERVALS: Record<Quality, number[]> = {
   major: [0, 2, 4, 5, 7, 9, 11],
   minor: [0, 2, 3, 5, 7, 8, 10], // natural minor / aeolian
   dominant: [0, 2, 4, 5, 7, 9, 10], // mixolydian
+  dorian: [0, 2, 3, 5, 7, 9, 10],
+  phrygian: [0, 1, 3, 5, 7, 8, 10],
+  lydian: [0, 2, 4, 6, 7, 9, 11],
+  mixolydian: [0, 2, 4, 5, 7, 9, 10],
+  blues: [0, 3, 5, 6, 7, 10], // minor blues scale
 };
 
 const SCALE_LABEL: Record<Quality, string> = {
   major: "major (Ionian)",
   minor: "natural minor (Aeolian)",
   dominant: "Mixolydian",
+  dorian: "Dorian",
+  phrygian: "Phrygian",
+  lydian: "Lydian",
+  mixolydian: "Mixolydian",
+  blues: "blues scale",
 };
 
 export function scaleNotes(key: KeyInfo): { label: string; notes: string[] } {

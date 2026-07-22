@@ -9,6 +9,22 @@ type ToneModule = typeof import("tone");
 
 export type EngineState = "idle" | "loading" | "ready" | "playing";
 
+/**
+ * Warp a beat position for swing. `swing` is where the off-beat "&" lands within
+ * the beat: 0.5 = straight (identity), ~0.62 = shuffle (late off-beat). Operates
+ * on the fractional part so integer beats — and bar boundaries — stay put.
+ */
+function swingBeat(beatPos: number, swing: number): number {
+  if (swing === 0.5) return beatPos;
+  const beat = Math.floor(beatPos);
+  const frac = beatPos - beat;
+  const f =
+    frac <= 0.5
+      ? (frac / 0.5) * swing
+      : swing + ((frac - 0.5) / 0.5) * (1 - swing);
+  return beat + f;
+}
+
 export class AudioEngine {
   private Tone: ToneModule | null = null;
   private arrangement: Arrangement | null = null;
@@ -148,6 +164,12 @@ export class AudioEngine {
     const bars = arrangement.bars;
     const beatsPerBar = arrangement.beatsPerBar;
 
+    const swing = arrangement.swing ?? 0.5;
+    // Convert a 0-indexed beat position (from loop start) to an absolute time,
+    // applying swing.
+    const at = (time: number, beatPos: number, spb: number) =>
+      time + swingBeat(beatPos, swing) * spb;
+
     this.masterLoop = new Tone.Loop((time: number) => {
       const spb = Tone.Time("4n").toSeconds(); // seconds per beat at current BPM
       const idx = this.loopIndex;
@@ -161,47 +183,24 @@ export class AudioEngine {
       for (let bar = 0; bar < bars; bar++) {
         const barBeat = bar * beatsPerBar;
         for (const pos of pattern.kick) {
-          this.kick.triggerAttackRelease(
-            "C1",
-            "8n",
-            time + (barBeat + pos - 1) * spb,
-            0.9,
-          );
+          this.kick.triggerAttackRelease("C1", "8n", at(time, barBeat + pos - 1, spb), 0.9);
         }
         for (const pos of pattern.snare) {
-          this.snare.triggerAttackRelease(
-            "16n",
-            time + (barBeat + pos - 1) * spb,
-            0.8,
-          );
+          this.snare.triggerAttackRelease("16n", at(time, barBeat + pos - 1, spb), 0.8);
         }
         for (const pos of pattern.hats) {
-          this.hat.triggerAttackRelease(
-            "32n",
-            time + (barBeat + pos - 1) * spb,
-            0.5,
-          );
+          this.hat.triggerAttackRelease("32n", at(time, barBeat + pos - 1, spb), 0.5);
         }
       }
 
       // Bass
       for (const ev of arrangement.bass) {
-        this.bass.triggerAttackRelease(
-          ev.note,
-          ev.dur * spb,
-          time + ev.time * spb,
-          ev.vel,
-        );
+        this.bass.triggerAttackRelease(ev.note, ev.dur * spb, at(time, ev.time, spb), ev.vel);
       }
 
       // Keys / comping
       for (const ev of arrangement.keys) {
-        this.keys.triggerAttackRelease(
-          ev.notes,
-          ev.dur * spb,
-          time + ev.time * spb,
-          ev.vel,
-        );
+        this.keys.triggerAttackRelease(ev.notes, ev.dur * spb, at(time, ev.time, spb), ev.vel);
       }
 
       // Notify UI on the next tick (avoid state updates inside the audio callback).

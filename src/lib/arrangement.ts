@@ -216,6 +216,84 @@ function generateWalkingBass(
   return events;
 }
 
+// Skeleton-driven bass for the pattern styles (modal, lo-fi, blues, bossa).
+// Each step's `deg` is semitones above the current chord's root.
+function renderBassSkeleton(
+  template: Template,
+  key: KeyInfo,
+  skeleton: BassStep[],
+  rng: () => number,
+  dropProb = 0,
+): BassEvent[] {
+  const events: BassEvent[] = [];
+  const { bars, beatsPerBar } = template;
+  for (let bar = 0; bar < bars; bar++) {
+    for (const s of skeleton) {
+      const beatPos = bar * beatsPerBar + s.pos;
+      const rootPc = (key.pc + chordAt(template, beatPos).root) % 12;
+      if (s.deg !== 0 && dropProb && rng() < dropProb) continue;
+      events.push({
+        time: beatPos,
+        note: midiToNote(bassMidi(rootPc) + s.deg, shouldPreferFlat(rootPc)),
+        dur: s.dur,
+        vel: s.vel,
+      });
+    }
+  }
+  return events;
+}
+
+// Open root/fifth vamp — lets the mode breathe.
+const MODAL_BASS: BassStep[] = [
+  { pos: 0, deg: 0, dur: 1.5, vel: 0.9 },
+  { pos: 2, deg: 7, dur: 1.0, vel: 0.75 },
+  { pos: 3.5, deg: 12, dur: 0.4, vel: 0.55 },
+];
+// Laid-back, sparse.
+const LOFI_BASS: BassStep[] = [
+  { pos: 0, deg: 0, dur: 1.2, vel: 0.85 },
+  { pos: 2.5, deg: 7, dur: 0.6, vel: 0.6 },
+];
+// Classic boogie/shuffle line (root-5-6-♭7 up and back); engine swings the 8ths.
+const BLUES_BASS: BassStep[] = [
+  { pos: 0, deg: 0, dur: 0.45, vel: 0.85 },
+  { pos: 0.5, deg: 7, dur: 0.45, vel: 0.6 },
+  { pos: 1, deg: 9, dur: 0.45, vel: 0.75 },
+  { pos: 1.5, deg: 10, dur: 0.45, vel: 0.6 },
+  { pos: 2, deg: 12, dur: 0.45, vel: 0.75 },
+  { pos: 2.5, deg: 10, dur: 0.45, vel: 0.6 },
+  { pos: 3, deg: 9, dur: 0.45, vel: 0.7 },
+  { pos: 3.5, deg: 7, dur: 0.45, vel: 0.6 },
+];
+// Bossa "surdo" 2-feel: root on 1 & 3, fifth on the syncopated ands.
+const BOSSA_BASS: BassStep[] = [
+  { pos: 0, deg: 0, dur: 1.4, vel: 0.85 },
+  { pos: 1.5, deg: 7, dur: 0.5, vel: 0.65 },
+  { pos: 2, deg: 0, dur: 1.2, vel: 0.78 },
+  { pos: 3.5, deg: 7, dur: 0.5, vel: 0.6 },
+];
+
+function generateBass(
+  template: Template,
+  key: KeyInfo,
+  rng: () => number,
+): BassEvent[] {
+  switch (template.style) {
+    case "funk":
+      return generateFunkBass(template, key, rng);
+    case "jazz":
+      return generateJazzBass(template, key, rng);
+    case "modal":
+      return renderBassSkeleton(template, key, MODAL_BASS, rng, 0.1);
+    case "lofi":
+      return renderBassSkeleton(template, key, LOFI_BASS, rng, 0.08);
+    case "blues":
+      return renderBassSkeleton(template, key, BLUES_BASS, rng, 0.05);
+    case "bossa":
+      return renderBassSkeleton(template, key, BOSSA_BASS, rng, 0.05);
+  }
+}
+
 // --- Comping voicings -------------------------------------------------------
 
 /** Build a rootless-ish voicing centred around C4, ascending. */
@@ -265,6 +343,29 @@ const COMP_RHYTHMS: Record<string, CompStep[]> = {
     { pos: 0, dur: 0.8, vel: 0.78 },
     { pos: 1.5, dur: 0.8, vel: 0.68 },
     { pos: 3, dur: 0.8, vel: 0.72 },
+  ],
+  // Modal — open, sustained pads.
+  modal: [
+    { pos: 0, dur: 1.6, vel: 0.6 },
+    { pos: 2, dur: 1.4, vel: 0.55 },
+  ],
+  // Lo-fi — lazy, held jazzy chords.
+  lofi: [
+    { pos: 0, dur: 1.8, vel: 0.6 },
+    { pos: 2.5, dur: 1.0, vel: 0.5 },
+  ],
+  // Blues — off-beat piano shuffle stabs (engine swings the "&"s).
+  shuffle: [
+    { pos: 0.5, dur: 0.3, vel: 0.55 },
+    { pos: 1.5, dur: 0.3, vel: 0.6 },
+    { pos: 2.5, dur: 0.3, vel: 0.55 },
+    { pos: 3.5, dur: 0.3, vel: 0.6 },
+  ],
+  // Bossa — syncopated nylon-guitar comp.
+  bossa: [
+    { pos: 0, dur: 0.7, vel: 0.6 },
+    { pos: 1.5, dur: 0.7, vel: 0.55 },
+    { pos: 2.5, dur: 0.7, vel: 0.55 },
   ],
 };
 
@@ -327,10 +428,7 @@ export function buildArrangement(opts: BuildOptions): Arrangement {
   const tempo =
     opts.tempo ?? randInt(rng, template.tempoRange[0], template.tempoRange[1]);
 
-  const bass =
-    template.style === "funk"
-      ? generateFunkBass(template, key, rng)
-      : generateJazzBass(template, key, rng);
+  const bass = generateBass(template, key, rng);
 
   const keys = generateComp(template, key, rng);
 
@@ -351,6 +449,7 @@ export function buildArrangement(opts: BuildOptions): Arrangement {
     tempo,
     bars: template.bars,
     beatsPerBar: template.beatsPerBar,
+    swing: template.swing ?? 0.5,
     chart,
     scale: scaleNotes(key),
     bass,

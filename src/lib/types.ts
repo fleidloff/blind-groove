@@ -5,12 +5,16 @@
 
 import type { Quality } from "./theory";
 
-export type Style = "funk" | "jazz";
+export type Style = "funk" | "jazz" | "modal" | "lofi" | "blues" | "bossa";
 export type Difficulty = 1 | 2 | 3;
 
 export const STYLE_LABELS: Record<Style, string> = {
   funk: "Funk",
   jazz: "Minimal Jazz",
+  modal: "Modal",
+  lofi: "Lo-fi",
+  blues: "Blues",
+  bossa: "Bossa",
 };
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
@@ -64,6 +68,11 @@ export interface Arrangement {
   tempo: number;
   bars: number;
   beatsPerBar: number;
+  /**
+   * Swing amount applied to eighth-note subdivisions: 0.5 = straight, ~0.6–0.66
+   * = shuffle (the off-beat "&" lands late). Warped by the audio engine.
+   */
+  swing: number;
   /** Chord chart with fully spelled symbols, e.g. "F#m7" — revealed only. */
   chart: { bar: number; beat: number; beats: number; symbol: string }[];
   scale: { label: string; notes: string[] };

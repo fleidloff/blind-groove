@@ -32,7 +32,8 @@ most on a real bandstand: **hearing where you are and finding your way in.**
 
 ## How a session works
 
-1. **Pick a vibe** — Funk or Minimal Jazz — and a **difficulty level**.
+1. **Pick a vibe** — Funk, Minimal Jazz, Modal, Lo-fi, Blues, or Bossa — and a
+   **difficulty level**.
 2. The app generates and plays a looping groove (drums + bass + comping) in a
    **secret key**. Nothing about the key or chords is shown.
 3. You **listen, feel for the tonic**, and jam over it on your own instrument.
@@ -55,10 +56,14 @@ most on a real bandstand: **hearing where you are and finding your way in.**
 - 🔊 **Seamless looping playback** rendered entirely client-side with **Tone.js**
   synths (drum kit, synth bass, FM electric-piano comping). No samples, no
   server, works offline.
-- 🎼 **Two styles:** Funk and Minimal Jazz.
-- 🎛️ **Three groove variants per style & level** (18 in total), each with its own
+- 🎼 **Six styles:** Funk, Minimal Jazz, Modal, Lo-fi, Blues, and Bossa. Modal
+  trains hearing the *mode* (Dorian / Phrygian / Lydian / Mixolydian), Blues the
+  I–IV–V by ear.
+- 🎛️ **Three groove variants per style & level** (54 in total), each with its own
   chords, tempo, feel (bass skeleton + comping rhythm), and drum patterns. A
   variant is **picked at random** each round and its name is shown at Reveal.
+- 🎵 **Swing / shuffle timing** — a per-style swing amount warps the off-beats,
+  so Blues shuffles properly while straight styles stay straight.
 - 🎚️ **Difficulty 1–3** as above.
 - 🎲 **Random hidden key** every round, with internal transposition.
 - 👁 **Reveal mechanic:** key + fully-spelled chord chart + suggested scale,

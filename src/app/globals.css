@@ -114,6 +114,13 @@ body {
   color: var(--accent-2);
 }
 
+/* Style picker: 6 options as a 3×2 grid so they stay readable on mobile. */
+.seg.seg-styles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
 .row {
   margin-bottom: 16px;
 }
