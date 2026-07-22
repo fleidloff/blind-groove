@@ -217,17 +217,27 @@ export class AudioEngine {
   async play(): Promise<void> {
     if (!this.Tone) await this.init();
     if (!this.arrangement) return;
+    // If we were hard-stopped (instruments + loop torn down for an instant
+    // silence), rebuild before starting again.
+    if (!this.masterLoop) this.load(this.arrangement);
     this.Tone!.Transport.start();
     this.state = "playing";
   }
 
   stop(): void {
     if (!this.Tone) return;
-    this.Tone.Transport.stop();
-    this.Tone.Transport.position = 0;
+    const T = this.Tone.Transport;
+    T.stop();
+    T.cancel(0);
+    T.position = 0;
     this.loopIndex = 0;
-    // Silence any ringing voices.
-    this.keys?.releaseAll?.();
+    // Stop *immediately*: each loop pass pre-schedules a whole loop of notes
+    // onto the synths' timeline, and Transport.stop() doesn't cancel those.
+    // Tearing down the loop + instruments severs every pending and ringing note
+    // so playback halts the instant Stop is pressed. play()/load() rebuild them.
+    this.masterLoop?.dispose();
+    this.masterLoop = null;
+    this.disposeInstruments();
     this.state = this.arrangement ? "ready" : "idle";
   }
 
