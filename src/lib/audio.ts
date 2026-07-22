@@ -28,7 +28,7 @@ function swingBeat(beatPos: number, swing: number): number {
 export class AudioEngine {
   private Tone: ToneModule | null = null;
   private arrangement: Arrangement | null = null;
-  private loopIndex = 0;
+  private barIndex = 0;
 
   // Instruments
   private kick: any = null;
@@ -151,7 +151,7 @@ export class AudioEngine {
     const Tone = this.Tone;
     this.stop();
     this.arrangement = arrangement;
-    this.loopIndex = 0;
+    this.barIndex = 0;
 
     Tone.Transport.cancel(0);
     Tone.Transport.bpm.value = arrangement.tempo;
@@ -170,45 +170,50 @@ export class AudioEngine {
     const at = (time: number, beatPos: number, spb: number) =>
       time + swingBeat(beatPos, swing) * spb;
 
+    const variations = arrangement.drumVariations.length
+      ? arrangement.drumVariations
+      : [arrangement.drums];
+
+    // Schedule ONE bar per fire (interval "1m"). Because only a single bar is
+    // scheduled ahead, a tempo change (Transport.bpm ramp) takes effect on the
+    // next downbeat instead of the next full loop.
     this.masterLoop = new Tone.Loop((time: number) => {
       const spb = Tone.Time("4n").toSeconds(); // seconds per beat at current BPM
-      const idx = this.loopIndex;
-      this.loopIndex += 1;
+      const absBar = this.barIndex;
+      this.barIndex += 1;
+      const passIndex = Math.floor(absBar / bars);
+      const barInLoop = absBar % bars;
+      const loBeat = barInLoop * beatsPerBar; // this bar's first beat, loop-relative
+      const hiBeat = loBeat + beatsPerBar;
 
-      // Drums — cycle variations so the groove breathes.
-      const variations = arrangement.drumVariations.length
-        ? arrangement.drumVariations
-        : [arrangement.drums];
-      const pattern: DrumPattern = variations[idx % variations.length];
-      for (let bar = 0; bar < bars; bar++) {
-        const barBeat = bar * beatsPerBar;
-        for (const pos of pattern.kick) {
-          this.kick.triggerAttackRelease("C1", "8n", at(time, barBeat + pos - 1, spb), 0.9);
-        }
-        for (const pos of pattern.snare) {
-          this.snare.triggerAttackRelease("16n", at(time, barBeat + pos - 1, spb), 0.8);
-        }
-        for (const pos of pattern.hats) {
-          this.hat.triggerAttackRelease("32n", at(time, barBeat + pos - 1, spb), 0.5);
-        }
+      // Drums for this bar (position is 1-indexed within the bar).
+      const pattern: DrumPattern = variations[passIndex % variations.length];
+      for (const pos of pattern.kick) {
+        this.kick.triggerAttackRelease("C1", "8n", at(time, pos - 1, spb), 0.9);
+      }
+      for (const pos of pattern.snare) {
+        this.snare.triggerAttackRelease("16n", at(time, pos - 1, spb), 0.8);
+      }
+      for (const pos of pattern.hats) {
+        this.hat.triggerAttackRelease("32n", at(time, pos - 1, spb), 0.5);
       }
 
-      // Bass
+      // Bass + keys events that fall inside this bar (offset to the bar start).
       for (const ev of arrangement.bass) {
-        this.bass.triggerAttackRelease(ev.note, ev.dur * spb, at(time, ev.time, spb), ev.vel);
+        if (ev.time < loBeat || ev.time >= hiBeat) continue;
+        this.bass.triggerAttackRelease(ev.note, ev.dur * spb, at(time, ev.time - loBeat, spb), ev.vel);
       }
-
-      // Keys / comping
       for (const ev of arrangement.keys) {
-        this.keys.triggerAttackRelease(ev.notes, ev.dur * spb, at(time, ev.time, spb), ev.vel);
+        if (ev.time < loBeat || ev.time >= hiBeat) continue;
+        this.keys.triggerAttackRelease(ev.notes, ev.dur * spb, at(time, ev.time - loBeat, spb), ev.vel);
       }
 
-      // Notify UI on the next tick (avoid state updates inside the audio callback).
-      if (this.onLoop) {
+      // Notify UI once per loop pass (on the downbeat of bar 0).
+      if (this.onLoop && barInLoop === 0) {
         const cb = this.onLoop;
-        Tone.Draw.schedule(() => cb(idx), time);
+        Tone.Draw.schedule(() => cb(passIndex), time);
       }
-    }, `${bars}m`);
+    }, "1m");
 
     this.masterLoop.start(0);
   }
@@ -229,11 +234,11 @@ export class AudioEngine {
     T.stop();
     T.cancel(0);
     T.position = 0;
-    this.loopIndex = 0;
-    // Stop *immediately*: each loop pass pre-schedules a whole loop of notes
-    // onto the synths' timeline, and Transport.stop() doesn't cancel those.
-    // Tearing down the loop + instruments severs every pending and ringing note
-    // so playback halts the instant Stop is pressed. play()/load() rebuild them.
+    this.barIndex = 0;
+    // Stop *immediately*: scheduled notes live on the synths' timeline, and
+    // Transport.stop() doesn't cancel those. Tearing down the loop + instruments
+    // severs every pending and ringing note so playback halts the instant Stop
+    // is pressed. play()/load() rebuild them.
     this.masterLoop?.dispose();
     this.masterLoop = null;
     this.disposeInstruments();
