@@ -123,7 +123,7 @@ sampled instruments) can be dropped in later without touching the engine.
 ```
 bg-no-chords/
 ├─ .github/workflows/deploy.yml   # CI: build with basePath + deploy to Pages
-├─ next.config.mjs                # static export + /bg-no-chords basePath
+├─ next.config.mjs                # static export + auto /<repo> basePath
 ├─ public/.nojekyll               # stops Pages from stripping _next/
 └─ src/
    ├─ app/
@@ -165,11 +165,12 @@ npm run build        # outputs a static site to ./out
 npm run serve        # optional: preview the ./out build locally
 ```
 
-For a **GitHub Pages build** (adds the `/bg-no-chords` base path so assets
-resolve under the repo sub-path):
+For a **GitHub Pages build** (adds the `/<repo>` base path so assets resolve
+under the project sub-path):
 
 ```bash
-GITHUB_PAGES=true npm run build
+GITHUB_PAGES=true npm run build          # base path defaults to /blind-groove
+GITHUB_PAGES=true REPO_NAME=my-repo npm run build   # or set it explicitly
 ```
 
 ### Deploy via GitHub Actions (included)
@@ -177,15 +178,17 @@ GITHUB_PAGES=true npm run build
 This repo ships [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
 which builds with `GITHUB_PAGES=true` and publishes `./out`.
 
-1. Create a GitHub repo named **`bg-no-chords`** and push this project to `main`.
+1. Push this project to your GitHub repo's `main` branch.
 2. In **Settings → Pages**, set **Source: _GitHub Actions_**.
 3. Push to `main` (or trigger the workflow manually). The site publishes to
-   **`https://<your-username>.github.io/bg-no-chords/`**.
+   **`https://<your-username>.github.io/<repo>/`**.
 
-> ℹ️ The site is served from the `/bg-no-chords` sub-path, so `next.config.mjs`
-> sets `basePath`/`assetPrefix` when `GITHUB_PAGES=true`. If you rename the repo,
-> use a `username.github.io` root site, or add a custom domain, update the `repo`
-> constant / basePath in `next.config.mjs`.
+> ℹ️ On a project site the app is served from the `/<repo>` sub-path, so
+> `next.config.mjs` sets `basePath`/`assetPrefix` when `GITHUB_PAGES=true`. The
+> repo name is read automatically from GitHub Actions' `GITHUB_REPOSITORY`, so it
+> always matches — no hardcoded name to keep in sync. For a `username.github.io`
+> root site or a custom domain, no base path is needed; set `REPO_NAME` to an
+> empty prefix or adjust `next.config.mjs`.
 
 ---
 
