@@ -32,7 +32,7 @@ most on a real bandstand: **hearing where you are and finding your way in.**
 
 ## How a session works
 
-1. **Pick a vibe** — Funk, Minimal Jazz, Modal, Lo-fi, Blues, or Bossa — and a
+1. **Pick a vibe** — Modal, Funk, Lo-fi, Blues, or Bossa — and a
    **difficulty level**.
 2. The app generates and plays a looping groove (drums + bass + comping) in a
    **secret key**. Nothing about the key or chords is shown.
@@ -56,10 +56,9 @@ most on a real bandstand: **hearing where you are and finding your way in.**
 - 🔊 **Seamless looping playback** rendered entirely client-side with **Tone.js**
   synths (drum kit, synth bass, FM electric-piano comping). No samples, no
   server, works offline.
-- 🎼 **Six styles:** Funk, Minimal Jazz, Modal, Lo-fi, Blues, and Bossa. Modal
-  trains hearing the *mode* (Dorian / Phrygian / Lydian / Mixolydian), Blues the
-  I–IV–V by ear.
-- 🎛️ **Three groove variants per style & level** (54 in total), each with its own
+- 🎼 **Five styles:** Modal, Funk, Lo-fi, Blues, and Bossa. Modal trains hearing
+  the *mode* (Dorian / Phrygian / Lydian / Mixolydian), Blues the I–IV–V by ear.
+- 🎛️ **Three groove variants per style & level** (45 in total), each with its own
   chords, tempo, feel (bass skeleton + comping rhythm), and drum patterns. A
   variant is **picked at random** each round and its name is shown at Reveal.
 - 🎵 **Swing / shuffle timing** — a per-style swing amount warps the off-beats,
@@ -106,7 +105,8 @@ version replaces the runtime LLM with a deterministic, fully-static "arranger":
   range, bar count, and drum patterns/variations.
 - **The arrangement builder** (`src/lib/arrangement.ts`) picks a random tonic and
   resolves a template into a concrete `Arrangement`: it generates the bass line
-  (syncopated for funk, walking for jazz), builds comping voicings, spells the
+  (per-style: funk syncopation, blues boogie/shuffle, bossa surdo, …), builds
+  comping voicings, spells the
   chord chart in the key's accidentals, and computes the reveal scale.
 - **The audio engine** (`src/lib/audio.ts`) renders that `Arrangement` as a
   seamless loop with Tone.js, cycling drum variations each pass. Tone is imported
@@ -135,7 +135,7 @@ bg-no-chords/
    └─ lib/
       ├─ types.ts                 # the Arrangement data contract
       ├─ theory.ts                # note math, transposition, scale spelling
-      ├─ templates.ts             # curated funk / jazz style templates
+      ├─ templates.ts             # curated per-style groove templates
       ├─ arrangement.ts           # template + hidden key -> Arrangement
       └─ audio.ts                 # Tone.js playback engine
 ```
@@ -234,8 +234,9 @@ which builds with `GITHUB_PAGES=true` and publishes `./out`.
   preference per key, so a few rare keys (e.g. A♭ minor) show enharmonic
   equivalents (B instead of C♭). It's a reveal-time hint, not full
   key-signature notation.
-- **Swing feel.** Jazz swing is approximated through the drum/comp pattern rather
-  than a formal swing grid.
+- **Swing feel.** Swing is a per-beat timing warp on the eighth-note grid
+  (used for Blues shuffle and Lo-fi); it's a global feel per groove rather than
+  per-instrument.
 - **`npm audit` advisories** appear in `sharp` (Next's image optimizer). Image
   optimization is disabled here (`images.unoptimized`) for static export, so
   `sharp` is not used at runtime.

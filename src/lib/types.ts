@@ -5,13 +5,12 @@
 
 import type { Quality } from "./theory";
 
-export type Style = "funk" | "jazz" | "modal" | "lofi" | "blues" | "bossa";
+export type Style = "modal" | "funk" | "lofi" | "blues" | "bossa";
 export type Difficulty = 1 | 2 | 3;
 
 export const STYLE_LABELS: Record<Style, string> = {
-  funk: "Funk",
-  jazz: "Minimal Jazz",
   modal: "Modal",
+  funk: "Funk",
   lofi: "Lo-fi",
   blues: "Blues",
   bossa: "Bossa",

@@ -50,10 +50,6 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-function pick<T>(rng: () => number, arr: T[]): T {
-  return arr[Math.floor(rng() * arr.length)];
-}
-
 function randInt(rng: () => number, lo: number, hi: number): number {
   return Math.floor(rng() * (hi - lo + 1)) + lo;
 }
@@ -147,75 +143,6 @@ function generateFunkBass(
   return events;
 }
 
-function generateJazzBass(
-  template: Template,
-  key: KeyInfo,
-  rng: () => number,
-): BassEvent[] {
-  return template.feel === "twofeel"
-    ? generateTwoFeelBass(template, key)
-    : generateWalkingBass(template, key, rng);
-}
-
-/** "Two feel": root on beat 1, fifth on beat 3, as sustained half notes. */
-function generateTwoFeelBass(template: Template, key: KeyInfo): BassEvent[] {
-  const events: BassEvent[] = [];
-  const { bars, beatsPerBar } = template;
-  for (let bar = 0; bar < bars; bar++) {
-    for (const [beat, deg, vel] of [
-      [0, 0, 0.85],
-      [2, 7, 0.72],
-    ] as const) {
-      const beatPos = bar * beatsPerBar + beat;
-      const rootPc = (key.pc + chordAt(template, beatPos).root) % 12;
-      events.push({
-        time: beatPos,
-        note: midiToNote(bassMidi(rootPc) + deg, shouldPreferFlat(rootPc)),
-        dur: 1.8,
-        vel,
-      });
-    }
-  }
-  return events;
-}
-
-function generateWalkingBass(
-  template: Template,
-  key: KeyInfo,
-  rng: () => number,
-): BassEvent[] {
-  const events: BassEvent[] = [];
-  const { bars, beatsPerBar } = template;
-  for (let bar = 0; bar < bars; bar++) {
-    for (let beat = 0; beat < beatsPerBar; beat++) {
-      const beatPos = bar * beatsPerBar + beat;
-      const chord = chordAt(template, beatPos);
-      const rootPc = (key.pc + chord.root) % 12;
-      const tones = chordIntervals(chord.suffix);
-      let deg: number;
-      if (beat === 0) {
-        deg = 0; // land on the root
-      } else if (beat === beatsPerBar - 1) {
-        // Chromatic approach to the next bar's root.
-        const nextPos = (bar + 1) * beatsPerBar;
-        const next = chordAt(template, nextPos % (bars * beatsPerBar));
-        const nextRootPc = (key.pc + next.root) % 12;
-        const approach = rng() < 0.5 ? 1 : -1;
-        deg = ((nextRootPc - rootPc + 12) % 12) + approach;
-      } else {
-        deg = pick(rng, tones.filter((t) => t !== 0)); // a chord tone
-      }
-      events.push({
-        time: beatPos,
-        note: midiToNote(bassMidi(rootPc) + deg, shouldPreferFlat(rootPc)),
-        dur: 0.92,
-        vel: 0.8,
-      });
-    }
-  }
-  return events;
-}
-
 // Skeleton-driven bass for the pattern styles (modal, lo-fi, blues, bossa).
 // Each step's `deg` is semitones above the current chord's root.
 function renderBassSkeleton(
@@ -281,8 +208,6 @@ function generateBass(
   switch (template.style) {
     case "funk":
       return generateFunkBass(template, key, rng);
-    case "jazz":
-      return generateJazzBass(template, key, rng);
     case "modal":
       return renderBassSkeleton(template, key, MODAL_BASS, rng, 0.1);
     case "lofi":
@@ -333,17 +258,6 @@ const COMP_RHYTHMS: Record<string, CompStep[]> = {
     { pos: 2.75, dur: 0.3, vel: 0.9 },
     { pos: 3.5, dur: 0.3, vel: 0.85 },
   ],
-  // Jazz — sustained comping chords.
-  walking: [
-    { pos: 0, dur: 1.4, vel: 0.8 },
-    { pos: 2.5, dur: 1.2, vel: 0.72 },
-  ],
-  twofeel: [{ pos: 1.5, dur: 2.0, vel: 0.72 }],
-  busy: [
-    { pos: 0, dur: 0.8, vel: 0.78 },
-    { pos: 1.5, dur: 0.8, vel: 0.68 },
-    { pos: 3, dur: 0.8, vel: 0.72 },
-  ],
   // Modal — open, sustained pads.
   modal: [
     { pos: 0, dur: 1.6, vel: 0.6 },
@@ -370,10 +284,7 @@ const COMP_RHYTHMS: Record<string, CompStep[]> = {
 };
 
 function compRhythm(template: Template): CompStep[] {
-  return (
-    COMP_RHYTHMS[template.feel] ??
-    (template.style === "funk" ? COMP_RHYTHMS.classic : COMP_RHYTHMS.walking)
-  );
+  return COMP_RHYTHMS[template.feel] ?? COMP_RHYTHMS.classic;
 }
 
 function generateComp(

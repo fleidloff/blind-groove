@@ -11,13 +11,13 @@ import {
   type Style,
 } from "@/lib/types";
 
-const STYLES: Style[] = ["funk", "jazz", "modal", "lofi", "blues", "bossa"];
+const STYLES: Style[] = ["modal", "funk", "lofi", "blues", "bossa"];
 const LEVELS: Difficulty[] = [1, 2, 3];
 
 export default function BlindGroove() {
   const engineRef = useRef<AudioEngine | null>(null);
 
-  const [style, setStyle] = useState<Style>("funk");
+  const [style, setStyle] = useState<Style>("modal");
   const [difficulty, setDifficulty] = useState<Difficulty>(1);
   const [arrangement, setArrangement] = useState<Arrangement | null>(null);
   const [tempo, setTempo] = useState(96);
@@ -59,7 +59,7 @@ export default function BlindGroove() {
 
   // Initial round on mount (audio not started yet — no sound until Play).
   useEffect(() => {
-    setArrangement(buildArrangement({ style: "funk", difficulty: 1 }));
+    setArrangement(buildArrangement({ style: "modal", difficulty: 1 }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
