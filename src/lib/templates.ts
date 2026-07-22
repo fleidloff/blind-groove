@@ -168,8 +168,10 @@ export const TEMPLATES: Template[] = [
     bars: 4,
     beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "m9" },
-      { bar: 3, beat: 1, beats: 8, root: 5, suffix: "m9" },
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m9" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "m9" },
+      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "m9" },
+      { bar: 4, beat: 1, beats: 4, root: 5, suffix: "m9" },
     ],
     drums: [FUNK_A, FUNK_B, FUNK_FILL],
   },
@@ -183,8 +185,10 @@ export const TEMPLATES: Template[] = [
     bars: 4,
     beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "m9" },
-      { bar: 3, beat: 1, beats: 8, root: 10, suffix: "9" },
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m9" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "m9" },
+      { bar: 3, beat: 1, beats: 4, root: 10, suffix: "9" },
+      { bar: 4, beat: 1, beats: 4, root: 10, suffix: "9" },
     ],
     drums: [FUNK_HALFTIME, FUNK_A],
   },
@@ -284,8 +288,10 @@ export const TEMPLATES: Template[] = [
     style: "modal", difficulty: 2, name: "Dorian i–IV7", feel: "modal",
     quality: "dorian", tempoRange: [80, 100], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "m7" }, // i
-      { bar: 3, beat: 1, beats: 8, root: 5, suffix: "7" }, // IV7 (nat 6 tell)
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "7" },
+      { bar: 4, beat: 1, beats: 4, root: 5, suffix: "7" },
     ],
     drums: [MODAL_A, MODAL_B],
   },
@@ -293,8 +299,10 @@ export const TEMPLATES: Template[] = [
     style: "modal", difficulty: 2, name: "Phrygian i–♭II", feel: "modal",
     quality: "phrygian", tempoRange: [76, 96], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "m7" }, // i
-      { bar: 3, beat: 1, beats: 8, root: 1, suffix: "maj7" }, // ♭II (b2 tell)
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 3, beat: 1, beats: 4, root: 1, suffix: "maj7" },
+      { bar: 4, beat: 1, beats: 4, root: 1, suffix: "maj7" },
     ],
     drums: [MODAL_B, MODAL_A],
   },
@@ -302,8 +310,10 @@ export const TEMPLATES: Template[] = [
     style: "modal", difficulty: 2, name: "Mixolydian I–♭VII", feel: "modal",
     quality: "mixolydian", tempoRange: [84, 104], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "9" }, // I7
-      { bar: 3, beat: 1, beats: 8, root: 10, suffix: "maj7" }, // ♭VII (b7 tell)
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 3, beat: 1, beats: 4, root: 10, suffix: "maj7" },
+      { bar: 4, beat: 1, beats: 4, root: 10, suffix: "maj7" },
     ],
     drums: [MODAL_A, MODAL_B],
   },
@@ -313,8 +323,10 @@ export const TEMPLATES: Template[] = [
     style: "modal", difficulty: 3, name: "So What", feel: "modal",
     quality: "dorian", tempoRange: [88, 116], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "m7" }, // im7
-      { bar: 3, beat: 1, beats: 8, root: 1, suffix: "m7" }, // up a half step
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 3, beat: 1, beats: 4, root: 1, suffix: "m7" },
+      { bar: 4, beat: 1, beats: 4, root: 1, suffix: "m7" },
     ],
     drums: [MODAL_A, MODAL_B],
   },
@@ -322,10 +334,10 @@ export const TEMPLATES: Template[] = [
     style: "modal", difficulty: 3, name: "Mixolydian Riff", feel: "modal",
     quality: "mixolydian", tempoRange: [88, 108], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" }, // I7
-      { bar: 2, beat: 1, beats: 4, root: 10, suffix: "" }, // ♭VII
-      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "" }, // IV
-      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "9" }, // I7
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 2, beat: 1, beats: 4, root: 10, suffix: "" },
+      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "9" },
     ],
     drums: [MODAL_A, MODAL_B],
   },
@@ -333,8 +345,10 @@ export const TEMPLATES: Template[] = [
     style: "modal", difficulty: 3, name: "Lydian Suspense", feel: "modal",
     quality: "lydian", tempoRange: [80, 100], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "maj7" }, // Imaj7
-      { bar: 3, beat: 1, beats: 8, root: 2, suffix: "7" }, // II7 (#4 tell)
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 3, beat: 1, beats: 4, root: 2, suffix: "7" },
+      { bar: 4, beat: 1, beats: 4, root: 2, suffix: "7" },
     ],
     drums: [MODAL_B, MODAL_A],
   },
@@ -364,8 +378,10 @@ export const TEMPLATES: Template[] = [
     style: "lofi", difficulty: 2, name: "i–iv Haze", feel: "lofi",
     quality: "minor", tempoRange: [68, 84], bars: 4, beatsPerBar: 4, swing: 0.56,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "m9" },
-      { bar: 3, beat: 1, beats: 8, root: 5, suffix: "m9" },
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m9" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "m9" },
+      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "m9" },
+      { bar: 4, beat: 1, beats: 4, root: 5, suffix: "m9" },
     ],
     drums: [LOFI_A, LOFI_B],
   },
@@ -373,8 +389,10 @@ export const TEMPLATES: Template[] = [
     style: "lofi", difficulty: 2, name: "I–vi Drift", feel: "lofi",
     quality: "major", tempoRange: [66, 82], bars: 4, beatsPerBar: 4, swing: 0.56,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "maj9" },
-      { bar: 3, beat: 1, beats: 8, root: 9, suffix: "m9" },
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "maj9" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "maj9" },
+      { bar: 3, beat: 1, beats: 4, root: 9, suffix: "m9" },
+      { bar: 4, beat: 1, beats: 4, root: 9, suffix: "m9" },
     ],
     drums: [LOFI_B, LOFI_A],
   },
@@ -382,8 +400,10 @@ export const TEMPLATES: Template[] = [
     style: "lofi", difficulty: 2, name: "ii–V Loop", feel: "lofi",
     quality: "major", tempoRange: [70, 86], bars: 4, beatsPerBar: 4, swing: 0.56,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 2, suffix: "m9" },
-      { bar: 3, beat: 1, beats: 8, root: 7, suffix: "9" },
+      { bar: 1, beat: 1, beats: 4, root: 2, suffix: "m9" },
+      { bar: 2, beat: 1, beats: 4, root: 2, suffix: "m9" },
+      { bar: 3, beat: 1, beats: 4, root: 7, suffix: "9" },
+      { bar: 4, beat: 1, beats: 4, root: 7, suffix: "9" },
     ],
     drums: [LOFI_A, LOFI_B],
   },
@@ -395,7 +415,8 @@ export const TEMPLATES: Template[] = [
     chords: [
       { bar: 1, beat: 1, beats: 4, root: 2, suffix: "m9" },
       { bar: 2, beat: 1, beats: 4, root: 7, suffix: "9" },
-      { bar: 3, beat: 1, beats: 8, root: 0, suffix: "maj9" },
+      { bar: 3, beat: 1, beats: 4, root: 0, suffix: "maj9" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "maj9" },
     ],
     drums: [LOFI_A, LOFI_B],
   },
@@ -405,7 +426,8 @@ export const TEMPLATES: Template[] = [
     chords: [
       { bar: 1, beat: 1, beats: 4, root: 2, suffix: "m7b5" },
       { bar: 2, beat: 1, beats: 4, root: 7, suffix: "7" },
-      { bar: 3, beat: 1, beats: 8, root: 0, suffix: "m9" },
+      { bar: 3, beat: 1, beats: 4, root: 0, suffix: "m9" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "m9" },
     ],
     drums: [LOFI_B, LOFI_A],
   },
@@ -446,8 +468,10 @@ export const TEMPLATES: Template[] = [
     style: "blues", difficulty: 2, name: "I–IV Shuffle", feel: "shuffle",
     quality: "blues", tempoRange: [88, 110], bars: 4, beatsPerBar: 4, swing: 0.62,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "9" }, // I7
-      { bar: 3, beat: 1, beats: 8, root: 5, suffix: "9" }, // IV7
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 4, beat: 1, beats: 4, root: 5, suffix: "9" },
     ],
     drums: [BLUES_A, BLUES_B],
   },
@@ -455,9 +479,10 @@ export const TEMPLATES: Template[] = [
     style: "blues", difficulty: 2, name: "Quick Change", feel: "shuffle",
     quality: "blues", tempoRange: [92, 116], bars: 4, beatsPerBar: 4, swing: 0.62,
     chords: [
-      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" }, // I7
-      { bar: 2, beat: 1, beats: 4, root: 5, suffix: "9" }, // IV7
-      { bar: 3, beat: 1, beats: 8, root: 0, suffix: "9" }, // I7
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 2, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 3, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "9" },
     ],
     drums: [BLUES_A, BLUES_B],
   },
@@ -465,8 +490,10 @@ export const TEMPLATES: Template[] = [
     style: "blues", difficulty: 2, name: "Minor Blues", feel: "shuffle",
     quality: "blues", tempoRange: [72, 92], bars: 4, beatsPerBar: 4, swing: 0.62,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "m7" }, // im7
-      { bar: 3, beat: 1, beats: 8, root: 5, suffix: "m7" }, // ivm7
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "m7" },
+      { bar: 4, beat: 1, beats: 4, root: 5, suffix: "m7" },
     ],
     drums: [BLUES_B, BLUES_A],
   },
@@ -476,13 +503,18 @@ export const TEMPLATES: Template[] = [
     style: "blues", difficulty: 3, name: "12-Bar Blues", feel: "shuffle",
     quality: "blues", tempoRange: [88, 112], bars: 12, beatsPerBar: 4, swing: 0.62,
     chords: [
-      { bar: 1, beat: 1, beats: 16, root: 0, suffix: "9" }, // I  (bars 1-4)
-      { bar: 5, beat: 1, beats: 8, root: 5, suffix: "9" }, // IV (bars 5-6)
-      { bar: 7, beat: 1, beats: 8, root: 0, suffix: "9" }, // I  (bars 7-8)
-      { bar: 9, beat: 1, beats: 4, root: 7, suffix: "9" }, // V
-      { bar: 10, beat: 1, beats: 4, root: 5, suffix: "9" }, // IV
-      { bar: 11, beat: 1, beats: 4, root: 0, suffix: "9" }, // I
-      { bar: 12, beat: 1, beats: 4, root: 7, suffix: "9" }, // V (turnaround)
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 3, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 5, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 6, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 7, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 8, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 9, beat: 1, beats: 4, root: 7, suffix: "9" },
+      { bar: 10, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 11, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 12, beat: 1, beats: 4, root: 7, suffix: "9" },
     ],
     drums: [BLUES_A, BLUES_B],
   },
@@ -490,15 +522,18 @@ export const TEMPLATES: Template[] = [
     style: "blues", difficulty: 3, name: "Quick-Change 12", feel: "shuffle",
     quality: "blues", tempoRange: [96, 118], bars: 12, beatsPerBar: 4, swing: 0.62,
     chords: [
-      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" }, // I
-      { bar: 2, beat: 1, beats: 4, root: 5, suffix: "9" }, // IV (quick change)
-      { bar: 3, beat: 1, beats: 8, root: 0, suffix: "9" }, // I  (bars 3-4)
-      { bar: 5, beat: 1, beats: 8, root: 5, suffix: "9" }, // IV (bars 5-6)
-      { bar: 7, beat: 1, beats: 8, root: 0, suffix: "9" }, // I  (bars 7-8)
-      { bar: 9, beat: 1, beats: 4, root: 7, suffix: "9" }, // V
-      { bar: 10, beat: 1, beats: 4, root: 5, suffix: "9" }, // IV
-      { bar: 11, beat: 1, beats: 4, root: 0, suffix: "9" }, // I
-      { bar: 12, beat: 1, beats: 4, root: 7, suffix: "9" }, // V
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 2, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 3, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 5, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 6, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 7, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 8, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 9, beat: 1, beats: 4, root: 7, suffix: "9" },
+      { bar: 10, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 11, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 12, beat: 1, beats: 4, root: 7, suffix: "9" },
     ],
     drums: [BLUES_A, BLUES_B],
   },
@@ -506,13 +541,14 @@ export const TEMPLATES: Template[] = [
     style: "blues", difficulty: 3, name: "8-Bar Blues", feel: "shuffle",
     quality: "blues", tempoRange: [80, 104], bars: 8, beatsPerBar: 4, swing: 0.62,
     chords: [
-      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" }, // I
-      { bar: 2, beat: 1, beats: 4, root: 7, suffix: "9" }, // V
-      { bar: 3, beat: 1, beats: 8, root: 5, suffix: "9" }, // IV (bars 3-4)
-      { bar: 5, beat: 1, beats: 4, root: 0, suffix: "9" }, // I
-      { bar: 6, beat: 1, beats: 4, root: 7, suffix: "9" }, // V
-      { bar: 7, beat: 1, beats: 4, root: 0, suffix: "9" }, // I
-      { bar: 8, beat: 1, beats: 4, root: 7, suffix: "9" }, // V
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 2, beat: 1, beats: 4, root: 7, suffix: "9" },
+      { bar: 3, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 4, beat: 1, beats: 4, root: 5, suffix: "9" },
+      { bar: 5, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 6, beat: 1, beats: 4, root: 7, suffix: "9" },
+      { bar: 7, beat: 1, beats: 4, root: 0, suffix: "9" },
+      { bar: 8, beat: 1, beats: 4, root: 7, suffix: "9" },
     ],
     drums: [BLUES_B, BLUES_A],
   },
@@ -544,7 +580,8 @@ export const TEMPLATES: Template[] = [
     chords: [
       { bar: 1, beat: 1, beats: 4, root: 2, suffix: "m7" },
       { bar: 2, beat: 1, beats: 4, root: 7, suffix: "7" },
-      { bar: 3, beat: 1, beats: 8, root: 0, suffix: "maj7" },
+      { bar: 3, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "maj7" },
     ],
     drums: [BOSSA_A, BOSSA_B],
   },
@@ -554,7 +591,8 @@ export const TEMPLATES: Template[] = [
     chords: [
       { bar: 1, beat: 1, beats: 4, root: 2, suffix: "m7b5" },
       { bar: 2, beat: 1, beats: 4, root: 7, suffix: "7" },
-      { bar: 3, beat: 1, beats: 8, root: 0, suffix: "m7" },
+      { bar: 3, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "m7" },
     ],
     drums: [BOSSA_B, BOSSA_A],
   },
@@ -562,10 +600,10 @@ export const TEMPLATES: Template[] = [
     style: "bossa", difficulty: 2, name: "Jobim Turn", feel: "bossa",
     quality: "major", tempoRange: [118, 138], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "maj7" }, // I
-      { bar: 2, beat: 1, beats: 4, root: 9, suffix: "7" }, // VI7
-      { bar: 3, beat: 1, beats: 4, root: 2, suffix: "m7" }, // ii
-      { bar: 4, beat: 1, beats: 4, root: 7, suffix: "7" }, // V
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 2, beat: 1, beats: 4, root: 9, suffix: "7" },
+      { bar: 3, beat: 1, beats: 4, root: 2, suffix: "m7" },
+      { bar: 4, beat: 1, beats: 4, root: 7, suffix: "7" },
     ],
     drums: [BOSSA_A, BOSSA_B],
   },
@@ -575,14 +613,14 @@ export const TEMPLATES: Template[] = [
     style: "bossa", difficulty: 3, name: "Wave Changes", feel: "bossa",
     quality: "major", tempoRange: [116, 136], bars: 8, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "maj7" }, // I
-      { bar: 2, beat: 1, beats: 4, root: 9, suffix: "7" }, // VI7
-      { bar: 3, beat: 1, beats: 4, root: 2, suffix: "m7" }, // ii
-      { bar: 4, beat: 1, beats: 4, root: 7, suffix: "7" }, // V
-      { bar: 5, beat: 1, beats: 4, root: 4, suffix: "m7" }, // iii
-      { bar: 6, beat: 1, beats: 4, root: 9, suffix: "7" }, // VI7
-      { bar: 7, beat: 1, beats: 4, root: 2, suffix: "m7" }, // ii
-      { bar: 8, beat: 1, beats: 4, root: 7, suffix: "7" }, // V
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 2, beat: 1, beats: 4, root: 9, suffix: "7" },
+      { bar: 3, beat: 1, beats: 4, root: 2, suffix: "m7" },
+      { bar: 4, beat: 1, beats: 4, root: 7, suffix: "7" },
+      { bar: 5, beat: 1, beats: 4, root: 4, suffix: "m7" },
+      { bar: 6, beat: 1, beats: 4, root: 9, suffix: "7" },
+      { bar: 7, beat: 1, beats: 4, root: 2, suffix: "m7" },
+      { bar: 8, beat: 1, beats: 4, root: 7, suffix: "7" },
     ],
     drums: [BOSSA_A, BOSSA_B],
   },
@@ -590,10 +628,10 @@ export const TEMPLATES: Template[] = [
     style: "bossa", difficulty: 3, name: "Minor Descent", feel: "bossa",
     quality: "minor", tempoRange: [110, 130], bars: 4, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m7" }, // i
-      { bar: 2, beat: 1, beats: 4, root: 5, suffix: "m7" }, // iv
-      { bar: 3, beat: 1, beats: 4, root: 7, suffix: "7" }, // V
-      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "m7" }, // i
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "m7" },
+      { bar: 2, beat: 1, beats: 4, root: 5, suffix: "m7" },
+      { bar: 3, beat: 1, beats: 4, root: 7, suffix: "7" },
+      { bar: 4, beat: 1, beats: 4, root: 0, suffix: "m7" },
     ],
     drums: [BOSSA_B, BOSSA_A],
   },
@@ -601,11 +639,14 @@ export const TEMPLATES: Template[] = [
     style: "bossa", difficulty: 3, name: "Sway Turnaround", feel: "bossa",
     quality: "major", tempoRange: [116, 136], bars: 8, beatsPerBar: 4,
     chords: [
-      { bar: 1, beat: 1, beats: 8, root: 0, suffix: "maj7" }, // I
-      { bar: 3, beat: 1, beats: 8, root: 2, suffix: "7" }, // II7
-      { bar: 5, beat: 1, beats: 4, root: 2, suffix: "m7" }, // ii
-      { bar: 6, beat: 1, beats: 4, root: 7, suffix: "7" }, // V
-      { bar: 7, beat: 1, beats: 8, root: 0, suffix: "maj7" }, // I
+      { bar: 1, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 2, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 3, beat: 1, beats: 4, root: 2, suffix: "7" },
+      { bar: 4, beat: 1, beats: 4, root: 2, suffix: "7" },
+      { bar: 5, beat: 1, beats: 4, root: 2, suffix: "m7" },
+      { bar: 6, beat: 1, beats: 4, root: 7, suffix: "7" },
+      { bar: 7, beat: 1, beats: 4, root: 0, suffix: "maj7" },
+      { bar: 8, beat: 1, beats: 4, root: 0, suffix: "maj7" },
     ],
     drums: [BOSSA_A, BOSSA_B],
   },
