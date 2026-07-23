@@ -9,6 +9,30 @@ type ToneModule = typeof import("tone");
 
 export type EngineState = "idle" | "loading" | "ready" | "playing";
 
+// Sampled electric bass from nbrosowsky/tonejs-instruments (bundled under
+// public/samples/bass-electric). Maps note name -> sample filename.
+const BASS_SAMPLE_FILES: Record<string, string> = {
+  "A#1": "As1.mp3",
+  "A#2": "As2.mp3",
+  "A#3": "As3.mp3",
+  "A#4": "As4.mp3",
+  "C#1": "Cs1.mp3",
+  "C#2": "Cs2.mp3",
+  "C#3": "Cs3.mp3",
+  "C#4": "Cs4.mp3",
+  "C#5": "Cs5.mp3",
+  E1: "E1.mp3",
+  E2: "E2.mp3",
+  E3: "E3.mp3",
+  E4: "E4.mp3",
+  G1: "G1.mp3",
+  G2: "G2.mp3",
+  G3: "G3.mp3",
+  G4: "G4.mp3",
+};
+// Served under the Pages basePath in production, root in dev.
+const BASS_SAMPLE_BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/samples/bass-electric/`;
+
 /**
  * Warp a beat position for swing. `swing` is where the off-beat "&" lands within
  * the beat: 0.5 = straight (identity), ~0.62 = shuffle (late off-beat). Operates
@@ -38,6 +62,8 @@ export class AudioEngine {
   private keys: any = null;
   private keysFx: any = null;
   private masterReverb: any = null;
+  /** Preloaded electric-bass sample buffers (loaded once, reused every round). */
+  private bassBuffers: any = null;
 
   private masterLoop: any = null;
 
@@ -45,13 +71,21 @@ export class AudioEngine {
   /** Called with the (0-based) loop pass index at each loop boundary. */
   onLoop: ((index: number) => void) | null = null;
 
-  /** Kick off the audio context. Must follow a user gesture. */
+  /** Kick off the audio context + preload bass samples. Follows a user gesture. */
   async init(): Promise<void> {
     if (this.Tone) return;
     this.state = "loading";
     const Tone = await import("tone");
     await Tone.start();
     this.Tone = Tone;
+    // Load the electric-bass samples once. The Sampler is rebuilt from these
+    // cached buffers each round, so rebuilds stay instant and the dispose-on-stop
+    // path (immediate silence) is unaffected.
+    this.bassBuffers = new Tone.ToneAudioBuffers({
+      urls: BASS_SAMPLE_FILES,
+      baseUrl: BASS_SAMPLE_BASE,
+    });
+    await Tone.loaded();
     this.state = "ready";
   }
 
@@ -102,20 +136,17 @@ export class AudioEngine {
       volume: -20,
     }).connect(hatFilter);
 
-    // Bass — round synth bass
-    this.bass = new Tone.MonoSynth({
-      oscillator: { type: "sawtooth" },
-      filter: { Q: 2, type: "lowpass" },
-      filterEnvelope: {
-        attack: 0.01,
-        decay: 0.2,
-        sustain: 0.4,
-        release: 0.4,
-        baseFrequency: 120,
-        octaves: 2.5,
-      },
-      envelope: { attack: 0.008, decay: 0.2, sustain: 0.7, release: 0.3 },
-      volume: -6,
+    // Bass — sampled electric bass (Tone.Sampler), built from the preloaded
+    // buffers so construction is instant. Sampler pitch-shifts from the nearest
+    // sample, so the whole bass range is covered.
+    const bassUrls: Record<string, unknown> = {};
+    for (const note of Object.keys(BASS_SAMPLE_FILES)) {
+      bassUrls[note] = this.bassBuffers.get(note);
+    }
+    this.bass = new Tone.Sampler({
+      urls: bassUrls as Record<string, any>,
+      release: 0.5,
+      volume: 0,
     }).toDestination();
 
     // Keys — FM electric piano (Rhodes-style). A short, bright FM attack over a
@@ -255,6 +286,8 @@ export class AudioEngine {
     this.stop();
     this.masterLoop?.dispose();
     this.disposeInstruments();
+    this.bassBuffers?.dispose?.();
+    this.bassBuffers = null;
     this.Tone = null;
     this.state = "idle";
   }
