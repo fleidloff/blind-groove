@@ -21,6 +21,9 @@
 # local Claude Code settings
 .claude/settings.local.json
 
+# raw sample sources (the converted mp3s in public/samples are what ship)
+/3 LatelyBass (Yamaha TX81Z)/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

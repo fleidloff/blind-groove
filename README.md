@@ -54,8 +54,8 @@ most on a real bandstand: **hearing where you are and finding your way in.**
 ## Features (v1 / MVP)
 
 - 🔊 **Seamless looping playback** rendered entirely client-side with **Tone.js**:
-  synth drum kit, a **sampled electric bass**, and an FM electric-piano comp.
-  No server, works offline (samples are bundled and loaded once).
+  synth drum kit, a **sampled bass** (Yamaha TX81Z "LatelyBass"), and an FM
+  electric-piano comp. No server, works offline (samples bundled, loaded once).
 - 🎼 **Five styles:** Modal, Funk, Lo-fi, Blues, and Bossa. Modal trains hearing
   the *mode* (Dorian / Phrygian / Lydian / Mixolydian), Blues the I–IV–V by ear.
 - 🎛️ **Three groove variants per style & level** (45 in total), each with its own
@@ -245,7 +245,8 @@ which builds with `GITHUB_PAGES=true` and publishes `./out`.
 
 ## Credits
 
-- Electric-bass samples: [`nbrosowsky/tonejs-instruments`](https://github.com/nbrosowsky/tonejs-instruments)
-  (`bass-electric`), bundled under [`public/samples/bass-electric/`](public/samples/bass-electric).
+- Bass samples: Yamaha TX81Z "LatelyBass" (preset C15), one sample per semitone
+  C2–B5, converted to mp3 and bundled under
+  [`public/samples/lately-bass/`](public/samples/lately-bass).
 
 Built with Next.js + Tone.js. Ear-first practice, no mic required. 🎶

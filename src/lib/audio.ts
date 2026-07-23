@@ -3,35 +3,24 @@
 // lazily inside the browser so it never touches `window` during the static
 // prerender that `next build` performs.
 
+import { midiToNote } from "./theory";
 import type { Arrangement, DrumPattern } from "./types";
 
 type ToneModule = typeof import("tone");
 
 export type EngineState = "idle" | "loading" | "ready" | "playing";
 
-// Sampled electric bass from nbrosowsky/tonejs-instruments (bundled under
-// public/samples/bass-electric). Maps note name -> sample filename.
-const BASS_SAMPLE_FILES: Record<string, string> = {
-  "A#1": "As1.mp3",
-  "A#2": "As2.mp3",
-  "A#3": "As3.mp3",
-  "A#4": "As4.mp3",
-  "C#1": "Cs1.mp3",
-  "C#2": "Cs2.mp3",
-  "C#3": "Cs3.mp3",
-  "C#4": "Cs4.mp3",
-  "C#5": "Cs5.mp3",
-  E1: "E1.mp3",
-  E2: "E2.mp3",
-  E3: "E3.mp3",
-  E4: "E4.mp3",
-  G1: "G1.mp3",
-  G2: "G2.mp3",
-  G3: "G3.mp3",
-  G4: "G4.mp3",
-};
+// Sampled bass: Yamaha TX81Z "LatelyBass" (bundled under public/samples/lately-bass
+// as mp3, one file per MIDI note). Files are named by MIDI number (36 = C2 …
+// 83 = B5); build a note-name -> filename map for Tone.Sampler.
+const BASS_SAMPLE_MIN = 36; // C2
+const BASS_SAMPLE_MAX = 83; // B5
+const BASS_SAMPLE_FILES: Record<string, string> = {};
+for (let m = BASS_SAMPLE_MIN; m <= BASS_SAMPLE_MAX; m++) {
+  BASS_SAMPLE_FILES[midiToNote(m, false)] = `${m}.mp3`;
+}
 // Served under the Pages basePath in production, root in dev.
-const BASS_SAMPLE_BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/samples/bass-electric/`;
+const BASS_SAMPLE_BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/samples/lately-bass/`;
 
 /**
  * Warp a beat position for swing. `swing` is where the off-beat "&" lands within
@@ -146,7 +135,7 @@ export class AudioEngine {
     this.bass = new Tone.Sampler({
       urls: bassUrls as Record<string, any>,
       release: 0.5,
-      volume: 0,
+      volume: -5,
     }).toDestination();
 
     // Keys — FM electric piano (Rhodes-style). A short, bright FM attack over a
