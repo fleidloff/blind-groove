@@ -212,6 +212,56 @@ input[type="range"] {
   transform: scale(1.25);
 }
 
+/* Keep-screen-on toggle */
+.wake-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.wake-toggle.active {
+  color: var(--text);
+  border-color: var(--accent-2);
+}
+.wake-switch {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: background 0.15s;
+}
+.wake-toggle.active .wake-switch {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+.wake-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+.wake-toggle.active .wake-knob {
+  transform: translateX(16px);
+}
+
 /* Reveal */
 .reveal-btn {
   width: 100%;

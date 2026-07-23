@@ -70,7 +70,9 @@ most on a real bandstand: **hearing where you are and finding your way in.**
 - 🔁 **Pattern variations** cycle each loop pass so the groove breathes instead
   of feeling robotic.
 - 🎛️ **Tempo control** and a **New round** button.
-- 📱 **Mobile-first UI** — pull it up on a phone and jam anywhere.
+- 📱 **Mobile-first UI** — pull it up on a phone and jam anywhere, with a
+  **Keep screen on** toggle (Screen Wake Lock API) so the display doesn't sleep
+  mid-jam.
 
 No microphone and no pitch detection: you jam on your own (hardware) instrument
 and self-assess. Auto-scoring is a planned v2 feature (see below).

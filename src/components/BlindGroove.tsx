@@ -16,6 +16,9 @@ const LEVELS: Difficulty[] = [1, 2, 3];
 
 export default function BlindGroove() {
   const engineRef = useRef<AudioEngine | null>(null);
+  // Screen Wake Lock sentinel (kept in a ref; the OS releases it when the tab
+  // is hidden, so we re-acquire on visibilitychange).
+  const wakeRef = useRef<WakeLockSentinel | null>(null);
 
   const [style, setStyle] = useState<Style>("modal");
   const [difficulty, setDifficulty] = useState<Difficulty>(1);
@@ -26,6 +29,9 @@ export default function BlindGroove() {
   const [revealed, setRevealed] = useState(false);
   const [tally, setTally] = useState({ found: 0, total: 0 });
   const [booting, setBooting] = useState(false);
+  const [keepAwake, setKeepAwake] = useState(false);
+  // Feature-detected after mount so SSR and first client render match.
+  const [wakeSupported, setWakeSupported] = useState(false);
 
   // Lazily create the engine on the client.
   const getEngine = useCallback(() => {
@@ -69,6 +75,63 @@ export default function BlindGroove() {
 
   useEffect(() => {
     return () => engineRef.current?.dispose();
+  }, []);
+
+  // --- Keep screen on (Screen Wake Lock API) --------------------------------
+  useEffect(() => {
+    setWakeSupported(
+      typeof navigator !== "undefined" && "wakeLock" in navigator,
+    );
+  }, []);
+
+  const acquireWakeLock = useCallback(async () => {
+    try {
+      wakeRef.current = await navigator.wakeLock.request("screen");
+      // The sentinel auto-releases (tab hidden, etc.); clear our ref if so.
+      wakeRef.current.addEventListener("release", () => {
+        wakeRef.current = null;
+      });
+      return true;
+    } catch {
+      return false; // denied / unsupported
+    }
+  }, []);
+
+  const toggleKeepAwake = useCallback(async () => {
+    if (!keepAwake) {
+      const ok = await acquireWakeLock();
+      setKeepAwake(ok);
+    } else {
+      try {
+        await wakeRef.current?.release();
+      } catch {
+        /* already released */
+      }
+      wakeRef.current = null;
+      setKeepAwake(false);
+    }
+  }, [keepAwake, acquireWakeLock]);
+
+  // Re-acquire when the page becomes visible again (the OS releases the lock
+  // whenever the tab is hidden), and release the lock on unmount.
+  useEffect(() => {
+    const onVisible = () => {
+      if (
+        keepAwake &&
+        !wakeRef.current &&
+        document.visibilityState === "visible"
+      ) {
+        void acquireWakeLock();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [keepAwake, acquireWakeLock]);
+
+  useEffect(() => {
+    return () => {
+      wakeRef.current?.release().catch(() => {});
+    };
   }, []);
 
   const handlePlay = useCallback(async () => {
@@ -198,6 +261,21 @@ export default function BlindGroove() {
             ))}
           </div>
         </div>
+
+        {wakeSupported && (
+          <button
+            className={`wake-toggle ${keepAwake ? "active" : ""}`}
+            onClick={toggleKeepAwake}
+            role="switch"
+            aria-checked={keepAwake}
+            title="Prevent the screen from dimming/sleeping while you jam"
+          >
+            <span className="wake-switch" aria-hidden>
+              <span className="wake-knob" />
+            </span>
+            {keepAwake ? "Screen stays on" : "Keep screen on"}
+          </button>
+        )}
       </section>
 
       {/* Reveal / answer */}
